@@ -1,8 +1,3 @@
-/*
- * config/express.js
- * Creates and configures the Express app (middleware, views, routes, static files).
- * Based on the config/express.js example from the class slides.
- */
 
 const express = require('express');
 const morgan = require('morgan');
@@ -17,7 +12,6 @@ module.exports = function () {
   }
 
   // read form data into req.body
-  // (express.urlencoded is the built-in version of bodyParser from the slides)
   app.use(express.urlencoded({ extended: true }));
   app.use(express.json());
 

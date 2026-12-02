@@ -1,14 +1,7 @@
-/*
- * app/controllers/trails.server.controller.js
- * All the CRUD logic for trails (Create, Read, Update, Delete).
- * Follows the users.server.controller.js pattern from the slides, but uses
- * async/await because Mongoose 7+ no longer supports callbacks in find()/save().
- */
-
 const Trail = require('mongoose').model('Trail');
 
 // helper: turn the form fields into a trail object
-// (an unchecked checkbox is missing from req.body, so dogFriendly becomes false)
+// 
 function getTrailFromForm(body) {
   return {
     name: body.name,
@@ -21,7 +14,7 @@ function getTrailFromForm(body) {
   };
 }
 
-// READ - GET /trails  -> list every document in the trails collection
+//  -> list every document in the trails collection
 exports.list = async function (req, res, next) {
   try {
     const trails = await Trail.find({}).sort({ name: 1 });
@@ -37,7 +30,7 @@ exports.list = async function (req, res, next) {
   }
 };
 
-// READ - GET /trails/:id  -> show one trail
+//  -> show one trail
 exports.read = async function (req, res, next) {
   try {
     const trail = await Trail.findById(req.params.id);
@@ -49,7 +42,7 @@ exports.read = async function (req, res, next) {
   }
 };
 
-// CREATE - GET /trails/add  -> show the empty form
+//  -> show the empty form
 exports.renderAdd = function (req, res) {
   res.render('trails/form', {
     title: 'Add a Trail',
@@ -60,7 +53,7 @@ exports.renderAdd = function (req, res) {
   });
 };
 
-// CREATE - POST /trails  -> save the new trail
+//  -> save the new trail
 exports.create = async function (req, res, next) {
   const trail = new Trail(getTrailFromForm(req.body));
   try {
@@ -78,7 +71,7 @@ exports.create = async function (req, res, next) {
   }
 };
 
-// UPDATE - GET /trails/:id/edit  -> show the form filled in with the trail
+//  -> show the form filled in with the trail
 exports.renderEdit = async function (req, res, next) {
   try {
     const trail = await Trail.findById(req.params.id);
@@ -95,7 +88,7 @@ exports.renderEdit = async function (req, res, next) {
   }
 };
 
-// UPDATE - PUT /trails/:id  -> save the changes
+//  -> save the changes
 exports.update = async function (req, res, next) {
   try {
     // runValidators makes sure the schema rules still apply on update
@@ -117,7 +110,7 @@ exports.update = async function (req, res, next) {
   }
 };
 
-// DELETE - GET /trails/:id/delete  -> confirmation page ("Are you sure?")
+//  -> confirmation page 
 exports.renderDelete = async function (req, res, next) {
   try {
     const trail = await Trail.findById(req.params.id);
@@ -128,7 +121,7 @@ exports.renderDelete = async function (req, res, next) {
   }
 };
 
-// DELETE - DELETE /trails/:id  -> remove the trail after the user confirmed
+// -> remove the trail after the user confirmed
 exports.delete = async function (req, res, next) {
   try {
     const trail = await Trail.findByIdAndDelete(req.params.id);

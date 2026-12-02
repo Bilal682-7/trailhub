@@ -1,9 +1,3 @@
-/*
- * server.js
- * TrailHub - INFR3120 Assignment 3
- * Entry point of the app. Structure follows the class slides
- * (MongoDB / Mongoose lecture): load mongoose config first, then express config.
- */
 
 // load the variables from the .env file into process.env (MONGO_URI, PORT)
 require('dotenv').config();

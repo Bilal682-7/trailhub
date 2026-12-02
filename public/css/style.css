@@ -1,9 +1,3 @@
-/*
- * public/css/style.css
- * Custom styles for TrailHub (written by me), on top of Bootstrap 5.
- * Forest green / orange theme so it looks different from the in-class app.
- * The card hover zoom uses CSS transform: scale() from the Week 4 notes.
- */
 
 /* colour variables used across the site */
 :root {

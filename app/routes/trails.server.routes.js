@@ -1,9 +1,3 @@
-/*
- * app/routes/trails.server.routes.js
- * Routes for all the trail CRUD pages.
- * Uses app.route() chaining like the users.server.routes.js example in the slides.
- */
-
 const trails = require('../controllers/trails.server.controller');
 
 module.exports = function (app) {
