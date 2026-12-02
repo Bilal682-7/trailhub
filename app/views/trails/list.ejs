@@ -1,0 +1,74 @@
+<!--
+  app/views/trails/list.ejs
+  Public directory page: shows ALL documents from the trails collection.
+-->
+<%- include('../partials/header') %>
+
+<div class="th-page-header">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center">
+    <div>
+      <h1 class="fw-bold mb-1">Trail Directory</h1>
+      <p class="mb-0"><%= trails.length %> trail(s) in the directory</p>
+    </div>
+    <a href="/trails/add" class="btn th-btn-accent mt-3 mt-md-0">
+      <i class="bi bi-plus-circle"></i> Add a Trail
+    </a>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- success message after add / update / delete -->
+  <% if (message) { %>
+    <div class="alert alert-success alert-dismissible fade show">
+      <i class="bi bi-check-circle"></i> <%= message %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  <% } %>
+
+  <!-- if the collection is empty -->
+  <% if (trails.length === 0) { %>
+    <div class="text-center py-5">
+      <i class="bi bi-map" style="font-size: 3rem; color: #e8833a;"></i>
+      <h4 class="mt-3">No trails yet</h4>
+      <p>Be the first to add one!</p>
+      <a href="/trails/add" class="btn th-btn-green">Add a Trail</a>
+    </div>
+  <% } %>
+
+  <!-- one card per trail document -->
+  <div class="row g-4">
+    <% trails.forEach(function (trail) { %>
+      <div class="col-lg-4 col-md-6">
+        <div class="card th-card">
+          <div class="th-card-img">
+            <!-- use a default picture if no image link was given -->
+            <img src="<%= trail.imageUrl || 'https://images.unsplash.com/photo-1501554728187-ce583db33af7?w=800' %>"
+                 alt="<%= trail.name %>">
+          </div>
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <h5 class="card-title fw-bold mb-0"><%= trail.name %></h5>
+              <span class="badge badge-<%= trail.difficulty.toLowerCase() %>"><%= trail.difficulty %></span>
+            </div>
+            <p class="text-muted small mb-2"><i class="bi bi-geo-alt"></i> <%= trail.location %></p>
+            <p class="small mb-2">
+              <% if (trail.lengthKm) { %><i class="bi bi-rulers"></i> <%= trail.lengthKm %> km &nbsp;<% } %>
+              <% if (trail.dogFriendly) { %><i class="bi bi-check2-circle"></i> Dog friendly<% } %>
+            </p>
+            <p class="small flex-grow-1"><%= trail.description ? trail.description.substring(0, 100) : '' %><%= trail.description && trail.description.length > 100 ? '...' : '' %></p>
+
+            <!-- CRUD buttons -->
+            <div class="d-flex gap-2">
+              <a href="/trails/<%= trail._id %>" class="btn btn-sm th-btn-green flex-fill">View</a>
+              <a href="/trails/<%= trail._id %>/edit" class="btn btn-sm btn-outline-secondary flex-fill">Edit</a>
+              <a href="/trails/<%= trail._id %>/delete" class="btn btn-sm btn-outline-danger flex-fill">Delete</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% }); %>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

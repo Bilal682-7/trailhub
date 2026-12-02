@@ -1,0 +1,145 @@
+/*
+ * public/css/style.css
+ * Custom styles for TrailHub (written by me), on top of Bootstrap 5.
+ * Forest green / orange theme so it looks different from the in-class app.
+ * The card hover zoom uses CSS transform: scale() from the Week 4 notes.
+ */
+
+/* colour variables used across the site */
+:root {
+  --th-green: #1f4d3a;
+  --th-green-light: #2e6b52;
+  --th-orange: #e8833a;
+  --th-cream: #f7f4ee;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--th-cream);
+  color: #2b2b2b;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* push the footer to the bottom on short pages */
+main {
+  flex: 1;
+}
+
+/* ---------- navbar ---------- */
+.th-navbar {
+  background-color: var(--th-green);
+}
+.th-navbar .nav-link.active {
+  color: var(--th-orange) !important;
+  font-weight: 600;
+}
+
+/* orange accent button */
+.th-btn-accent {
+  background-color: var(--th-orange);
+  color: #fff;
+  border: none;
+}
+.th-btn-accent:hover {
+  background-color: #cf6f28;
+  color: #fff;
+}
+
+/* green button */
+.th-btn-green {
+  background-color: var(--th-green);
+  color: #fff;
+  border: none;
+}
+.th-btn-green:hover {
+  background-color: var(--th-green-light);
+  color: #fff;
+}
+
+/* ---------- home page hero ---------- */
+.th-hero {
+  background: linear-gradient(rgba(20, 45, 35, 0.6), rgba(20, 45, 35, 0.6)),
+              url('https://images.unsplash.com/photo-1551632811-561732d1e306?w=1600') center/cover;
+  color: #fff;
+  padding: 120px 0;
+  text-align: center;
+}
+.th-hero h1 {
+  font-weight: 700;
+  font-size: 3rem;
+}
+
+/* feature boxes on the home page */
+.th-feature {
+  background: #fff;
+  border-radius: 12px;
+  padding: 30px;
+  height: 100%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+.th-feature i {
+  font-size: 2.2rem;
+  color: var(--th-orange);
+}
+
+/* page title banner on inner pages */
+.th-page-header {
+  background-color: var(--th-green);
+  color: #fff;
+  padding: 40px 0;
+  margin-bottom: 30px;
+}
+
+/* ---------- trail cards ---------- */
+.th-card {
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  height: 100%;
+}
+.th-card-img {
+  height: 200px;
+  overflow: hidden;
+}
+.th-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+/* zoom the picture when the card is hovered (CSS transform from Week 4) */
+.th-card:hover .th-card-img img {
+  transform: scale(1.1);
+}
+
+/* difficulty badges */
+.badge-easy { background-color: #3a9d5d; }
+.badge-moderate { background-color: #e0a526; }
+.badge-hard { background-color: #c0392b; }
+
+/* ---------- forms ---------- */
+.th-form-box {
+  background: #fff;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* ---------- footer ---------- */
+.th-footer {
+  background-color: #16362a;
+  color: #cfd8d3;
+}
+.th-footer h5, .th-footer h6 {
+  color: #fff;
+}
+.th-footer a {
+  color: #cfd8d3;
+  text-decoration: none;
+}
+.th-footer a:hover {
+  color: var(--th-orange);
+}
